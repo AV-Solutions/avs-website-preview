@@ -1,0 +1,560 @@
+/* Homepage sections, top to bottom. */
+
+/* 1 Hero */
+
+.hero__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.hero__panel {
+  flex: 1 1 560px;
+  min-width: 0;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.hero__kicker {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink-strong);
+}
+
+.hero__title {
+  font-size: var(--size-h1);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.hero__title-accent {
+  color: var(--signal);
+}
+
+.hero__lead {
+  max-width: 520px;
+  font-size: var(--size-lead);
+  line-height: 1.5;
+  color: var(--ink-strong);
+}
+
+.hero__stats {
+  margin-top: var(--space-2);
+  padding-top: 22px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.hero__stats .stat__value {
+  font-size: clamp(26px, 7vw, 34px);
+}
+
+.hero__stats .stat__label {
+  color: var(--ink-strong);
+}
+
+/* Featured case study card over a room photo */
+.hero__photo {
+  flex: 1 1 380px;
+  min-width: 0;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  border: 0;
+  gap: var(--space-4);
+  min-height: 440px;
+  background: var(--navy-700);
+  border-radius: var(--radius-md);
+  color: var(--navy-50);
+}
+
+.hero__photo:hover {
+  color: var(--navy-50);
+}
+
+.hero__photo-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hero__status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--navy-50);
+}
+
+.hero__status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 8px var(--signal);
+}
+
+.hero__status-line {
+  flex: 1;
+  min-width: 24px;
+  height: 1px;
+  background: var(--gray-500);
+}
+
+.hero__case-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 16px 18px;
+}
+
+.hero__case-chip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hero__case-chip-label {
+  font-size: var(--size-small);
+  color: var(--gray-200);
+}
+
+.hero__case-chip-name {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.hero__case-chip-arrow {
+  font-size: 20px;
+  color: var(--white);
+}
+
+/* 2 Intro + client deck */
+
+.intro {
+  padding-block: 40px 88px;
+}
+
+/* Hairline frame: label row on top, statement and logo tray below */
+.intro__frame {
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.intro__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: 14px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+  color: var(--ink-strong);
+}
+
+.intro__bar-meta {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink-body);
+}
+
+.intro__body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.intro__copy {
+  padding: var(--space-6) var(--space-6) var(--space-6) 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.intro__statement {
+  max-width: 620px;
+  font-size: var(--size-intro);
+  line-height: 1.25;
+  font-weight: 500;
+}
+
+.intro__copy .arrow-link {
+  align-self: flex-start;
+}
+
+.intro__tray {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  border-left: 1px solid var(--rule);
+  background: var(--surface-raised);
+}
+
+.intro__tray-label {
+  position: absolute;
+  left: var(--space-3);
+  top: var(--space-3);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-body);
+}
+
+.intro__tray .logo-stack__readout {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+}
+
+@media (max-width: 860px) {
+  .intro__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro__copy {
+    padding: var(--space-5) 0;
+  }
+
+  .intro__tray {
+    padding: 48px var(--space-3) 56px;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+}
+
+/* 3 Two paths */
+
+.paths__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.path-card {
+  min-height: 320px;
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  text-decoration: none;
+}
+
+.path-card__title {
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.path-card__body {
+  color: var(--ink-strong);
+}
+
+.path-card .arrow-link {
+  margin-top: auto;
+  padding: 0;
+}
+
+/* Dark variant (New rooms) */
+.path-card--dark .path-card__title { color: var(--white); }
+.path-card--dark .path-card__body { color: var(--navy-50); }
+.path-card--dark .arrow-link { color: var(--white); }
+.path-card--dark .arrow-link__arrow { color: var(--signal-on-dark); }
+
+/* 4 Five steps */
+
+.steps-section {
+  padding-block: var(--space-7) 72px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.steps__cta {
+  margin-top: 32px;
+}
+
+.step {
+  min-height: 320px;
+  padding: 30px 22px 22px;
+  display: flex;
+}
+
+/* Solid panel so the triangles only show around the card's edges */
+.step__panel {
+  flex: 1;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--glass-highlight);
+}
+
+.step__num {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.step__title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.step__verb {
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.step__object {
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: var(--tracking-label);
+  color: var(--ink-strong);
+}
+
+/* Progress meter: earlier steps navy, this step red */
+.step__meter {
+  display: flex;
+  gap: 4px;
+}
+
+.step__meter span {
+  flex: 1;
+  height: 4px;
+  background: var(--rule);
+}
+
+.step:nth-child(1) .step__meter span:nth-child(-n+1),
+.step:nth-child(2) .step__meter span:nth-child(-n+2),
+.step:nth-child(3) .step__meter span:nth-child(-n+3),
+.step:nth-child(4) .step__meter span:nth-child(-n+4),
+.step:nth-child(5) .step__meter span:nth-child(-n+5) {
+  background: var(--ink);
+}
+
+.step:nth-child(1) .step__meter span:nth-child(1),
+.step:nth-child(2) .step__meter span:nth-child(2),
+.step:nth-child(3) .step__meter span:nth-child(3),
+.step:nth-child(4) .step__meter span:nth-child(4),
+.step:nth-child(5) .step__meter span:nth-child(5) {
+  background: var(--signal);
+}
+
+.step__body {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink-strong);
+}
+
+/* Color options for the step cards, on trial. js/steps-variant.js picks one
+   from the URL (?steps=navy, ?steps=red or ?steps=ramp). No option = white. */
+
+/* Navy: dark panels, white text, light red numbers */
+.steps--navy .step__panel,
+.steps--ramp .step:nth-child(n+4) .step__panel {
+  background: var(--surface-dark);
+  border-color: var(--surface-dark);
+}
+
+.steps--navy .step__num,
+.steps--ramp .step:nth-child(n+4) .step__num {
+  color: var(--signal-on-dark);
+}
+
+.steps--navy .step__title,
+.steps--ramp .step:nth-child(n+4) .step__title {
+  color: var(--white);
+}
+
+.steps--navy .step__object,
+.steps--navy .step__body,
+.steps--ramp .step:nth-child(n+4) .step__object,
+.steps--ramp .step:nth-child(n+4) .step__body {
+  color: var(--ink-on-dark-body);
+}
+
+.steps--navy .step__meter span,
+.steps--ramp .step:nth-child(n+4) .step__meter span {
+  background: var(--navy-400);
+}
+
+.steps--navy .step:nth-child(1) .step__meter span:nth-child(-n+1),
+.steps--navy .step:nth-child(2) .step__meter span:nth-child(-n+2),
+.steps--navy .step:nth-child(3) .step__meter span:nth-child(-n+3),
+.steps--navy .step:nth-child(4) .step__meter span:nth-child(-n+4),
+.steps--navy .step:nth-child(5) .step__meter span:nth-child(-n+5),
+.steps--ramp .step:nth-child(4) .step__meter span:nth-child(-n+4),
+.steps--ramp .step:nth-child(5) .step__meter span:nth-child(-n+5) {
+  background: var(--white);
+}
+
+.steps--navy .step:nth-child(1) .step__meter span:nth-child(1),
+.steps--navy .step:nth-child(2) .step__meter span:nth-child(2),
+.steps--navy .step:nth-child(3) .step__meter span:nth-child(3),
+.steps--navy .step:nth-child(4) .step__meter span:nth-child(4),
+.steps--navy .step:nth-child(5) .step__meter span:nth-child(5),
+.steps--ramp .step:nth-child(4) .step__meter span:nth-child(4),
+.steps--ramp .step:nth-child(5) .step__meter span:nth-child(5) {
+  background: var(--signal-on-dark);
+}
+
+/* Red: white panels with a red top edge and red numbers */
+.steps--red .step__panel {
+  border-top: 4px solid var(--signal);
+}
+
+.steps--red .step__num {
+  color: var(--signal);
+}
+
+/* Ramp: each step a shade darker, light gray to navy. Steps 4 and 5 use the
+   navy rules above. */
+.steps--ramp .step:nth-child(1) .step__panel { background: var(--gray-50); }
+.steps--ramp .step:nth-child(2) .step__panel { background: var(--navy-50); border-color: var(--navy-50); }
+.steps--ramp .step:nth-child(3) .step__panel { background: var(--navy-100); border-color: var(--navy-100); }
+.steps--ramp .step:nth-child(4) .step__panel { background: var(--navy-400); border-color: var(--navy-400); }
+.steps--ramp .step:nth-child(4) .step__meter span { background: var(--navy-200); }
+
+/* 5 Featured case studies */
+
+.cases-section {
+  padding-block: 48px 72px;
+}
+
+.cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.case-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+}
+
+.case-card__photo {
+  height: 240px;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.case-card__body {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.case-card__title {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.case-card__meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--ink-body);
+}
+
+/* 6 Testimonials */
+
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.quote {
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.quote__text {
+  padding-right: 100px;
+  font-size: 24px;
+  line-height: 1.35;
+  font-weight: 400;
+}
+
+.quote__who {
+  font-size: 14px;
+  color: var(--ink-strong);
+}
+
+.quote .stats {
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.quote .stat__value {
+  font-size: 28px;
+}
+
+/* 7 Closing CTA */
+
+.cta {
+  padding-block: 120px;
+}
+
+.cta__panel {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  border-color: rgba(255, 255, 255, 0.30);
+  background: var(--glass-cta-bg);
+}
+
+.cta__title {
+  font-size: var(--size-cta);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--white);
+}
+
+.cta__lead {
+  max-width: 520px;
+  font-size: var(--size-lead);
+  line-height: 1.5;
+  color: var(--ink-on-dark-body);
+}
+
+.cta .btn-row {
+  justify-content: center;
+}

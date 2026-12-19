@@ -1,0 +1,263 @@
+/* Reusable pieces that don't depend on which section they sit in. */
+
+/* Buttons */
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--size-button);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  padding: 16px 26px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: background var(--ease);
+}
+
+.btn--sm {
+  font-size: var(--size-label);
+  padding: 13px 20px;
+}
+
+.btn--signal {
+  background: var(--signal);
+  color: var(--white);
+}
+
+.btn--signal:hover {
+  background: var(--signal-hover);
+  color: var(--white);
+}
+
+.btn--ghost {
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  padding: 14.5px 24px;
+}
+
+.btn--ghost:hover {
+  background: rgba(33, 50, 77, 0.08);
+}
+
+.btn--ghost-dark {
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  color: var(--white);
+  padding: 14.5px 26px;
+}
+
+.btn--ghost-dark:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Text link with a red arrow */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--size-button);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ink);
+  padding: 12px 0;
+}
+
+.arrow-link__arrow {
+  color: var(--signal);
+  font-size: 20px;
+}
+
+/* Tags */
+
+.tag {
+  align-self: flex-start;
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: var(--size-small);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.tag--on-dark {
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.tag--glass {
+  color: var(--white);
+  padding: 7px 12px;
+  background: var(--glass-tint-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+/* Glass panels */
+
+.glass {
+  border-radius: var(--radius-md);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.glass--light {
+  background: var(--glass-light-bg);
+  border: 2px solid var(--glass-light-border);
+  box-shadow: var(--shadow-glass), var(--glass-highlight);
+}
+
+.glass--dark {
+  background: var(--glass-dark-bg);
+  border: 1px solid var(--glass-dark-border);
+  box-shadow: var(--shadow-glass-dark);
+}
+
+.glass--tint {
+  background: var(--glass-tint-bg);
+  border: 1px solid var(--glass-tint-border);
+}
+
+/* Cards */
+
+.card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+}
+
+.lift {
+  transition: transform var(--ease);
+}
+
+.lift:hover {
+  transform: var(--lift);
+}
+
+/* Stats */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.stat__value {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.stat__label {
+  font-size: var(--size-small);
+  color: var(--ink-body);
+}
+
+/* Header logo: the real AVS landscape logo (assets/brand) */
+
+.wordmark__logo {
+  display: block;
+  height: var(--logo-h);
+  width: auto;
+}
+
+/* Stand-in wordmark, still used in the dark footer until there is a
+   reversed (white) version of the current logo */
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.wordmark__mark {
+  width: 26px;
+  aspect-ratio: 1000 / 866;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: var(--signal);
+}
+
+.wordmark--on-dark {
+  color: var(--white);
+}
+
+/* Photo slots */
+
+.photo-slot {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--photo-placeholder);
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 14px);
+}
+
+.photo-slot__caption {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: var(--tracking-label);
+  color: var(--navy-200);
+}
+
+/* Triangles. Each one's position is in triangles.css. */
+
+.tri-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.tri {
+  position: absolute;
+  aspect-ratio: 1000 / 866;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.tri--red { background: var(--red-500); }
+.tri--navy { background: var(--navy-500); }
+.tri--navy-dark { background: var(--navy-700); }
+.tri--navy-mid { background: var(--navy-400); }
+.tri--navy-light { background: var(--navy-50); }
+.tri--charcoal { background: var(--charcoal-500); }
+.tri--gray { background: var(--gray-500); }
+.tri--gray-dark { background: var(--gray-600); }
+.tri--gray-light { background: var(--gray-200); }
+.tri--gray-lighter { background: var(--gray-300); }
+
+@media (max-width: 760px) {
+  .tri--small-hide {
+    display: none;
+  }
+}

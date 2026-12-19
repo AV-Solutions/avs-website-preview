@@ -1,0 +1,523 @@
+/* Case studies listing and case study pages. Layout follows the structure
+   Seth picked as a reference (filtered grid, photo-on-top cards, long-form
+   story with a facts panel); every card is an AVS glass card. */
+
+/* Page hero (shared by inner pages) */
+
+.page-hero {
+  padding-block: 72px 56px;
+}
+
+.page-hero__panel {
+  max-width: 760px;
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.page-hero__kicker {
+  color: var(--ink-strong);
+}
+
+.page-hero__title {
+  font-size: var(--size-h1);
+  line-height: 1.02;
+}
+
+.page-hero__accent {
+  color: var(--signal);
+}
+
+.page-hero__lead {
+  max-width: 560px;
+  font-size: var(--size-lead);
+  color: var(--ink-strong);
+}
+
+/* Filter chips */
+
+.chip {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--size-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--glass-light-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background var(--ease), color var(--ease);
+}
+
+.chip:hover {
+  background: rgba(33, 50, 77, 0.08);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--navy-500);
+  border-color: var(--navy-500);
+  color: var(--white);
+}
+
+/* Small non-interactive labels inside cards */
+.chip-static {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: var(--size-small);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--navy-500);
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+}
+
+.chip-static--quiet {
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+}
+
+/* Listing */
+
+.case-list {
+  padding-block: 32px var(--space-7);
+}
+
+.case-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: 32px;
+}
+
+.case-filter[hidden] {
+  display: none;
+}
+
+.case-filter__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.case-filter__count {
+  font-size: 13px;
+  color: var(--ink-body);
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+@media (min-width: 700px) {
+  .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1040px) {
+  .case-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.case-list__empty {
+  padding: var(--space-5) 0;
+  font-size: var(--size-lead);
+}
+
+.case-list__more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-5);
+}
+
+/* Glass case card: photo on top, glass body underneath. The whole card is the link. */
+
+.case-card--glass {
+  background: rgba(255, 255, 255, 0.74); /* a little more solid than .glass--light so excerpts stay readable over the field */
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+
+.case-card--glass:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 70px rgba(13, 20, 31, 0.16), var(--glass-highlight);
+}
+
+.case-card--glass[hidden] {
+  display: none;
+}
+
+.case-card--glass .case-card__photo {
+  height: 200px;
+}
+
+.case-card__photo-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.case-card--glass .case-card__body {
+  flex: 1;
+  padding: 20px 22px 24px;
+  gap: 12px;
+}
+
+.case-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.case-card--glass .case-card__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 2.2em;
+}
+
+.case-card__excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-strong);
+}
+
+.case-card__client {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-strong);
+  font-size: var(--size-small);
+  color: var(--ink-body);
+}
+
+/* Case study page */
+
+.cs-hero {
+  padding-block: 56px 48px;
+}
+
+.cs-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  align-items: end;
+  gap: 24px;
+}
+
+.cs-hero__panel {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.cs-crumbs {
+  display: flex;
+  gap: 10px;
+  font-size: var(--size-small);
+  color: var(--ink-body);
+}
+
+.cs-crumbs a {
+  color: var(--ink);
+}
+
+.cs-hero__title {
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.04;
+}
+
+.cs-hero__accent {
+  color: var(--signal);
+}
+
+.cs-hero__lead {
+  font-size: var(--size-lead);
+  color: var(--ink-strong);
+}
+
+.cs-stats {
+  margin: 0;
+  background: rgba(26, 40, 62, 0.9); /* glass--dark reads gray over a light page, so this one runs near-solid navy */
+  padding: var(--space-4);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-3);
+}
+
+.cs-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+}
+
+.cs-stat__value {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--white);
+}
+
+.cs-stat__label {
+  font-size: var(--size-small);
+  color: var(--navy-100);
+}
+
+/* Stat band from the one-sheets: some values are words, so one stat per row */
+.cs-stats--worded {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.cs-stats--worded .cs-stat + .cs-stat {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--glass-dark-border);
+}
+
+.cs-stats--worded .cs-stat__value {
+  font-family: var(--font-label);
+  font-size: var(--size-stat-word);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.cs-stats--worded .cs-stat__value .mono {
+  font-weight: 500;
+}
+
+.cs-stat__pre {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--size-small);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--navy-100);
+}
+
+.cs-photo {
+  height: clamp(240px, 38vw, 460px);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+.cs-body {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  align-items: start;
+  gap: var(--space-6);
+  padding-block: var(--space-6) var(--space-7);
+}
+
+.cs-article {
+  max-width: 68ch;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-strong);
+}
+
+.cs-article h2 {
+  margin-top: var(--space-4);
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.cs-article h2:first-child {
+  margin-top: 0;
+}
+
+/* Before and after lists */
+.cs-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cs-list li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.cs-list li::before {
+  flex: none;
+  width: 1.2em;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cs-list--before li::before {
+  content: "\2715" / "";
+  color: var(--gray-500);
+}
+
+.cs-list--after li::before {
+  content: "\2713" / "";
+  color: var(--ink);
+}
+
+.cs-figure__img {
+  height: 300px;
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+.cs-figure__caption {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--ink-body);
+}
+
+.cs-quote {
+  margin-top: var(--space-4);
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--signal);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cs-quote__text {
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 400;
+}
+
+.cs-quote__who {
+  font-size: 14px;
+  color: var(--ink-strong);
+}
+
+.cs-facts {
+  position: sticky;
+  top: 96px;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.cs-facts__title {
+  color: var(--ink-strong);
+}
+
+.cs-facts__list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cs-facts__list div {
+  padding-block: 10px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.cs-facts__list dt {
+  font-family: var(--font-label);
+  font-size: var(--size-small);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ink-body);
+}
+
+.cs-facts__list dd {
+  margin: 2px 0 0;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.cs-facts .btn {
+  align-self: flex-start;
+}
+
+/* What's in the room */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.feature-card {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feature-card__num {
+  font-size: 13px;
+  color: var(--signal);
+}
+
+.feature-card__title {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.feature-card__body {
+  font-size: 15px;
+  color: var(--ink-strong);
+}
+
+.case-list--related {
+  padding-top: var(--space-7);
+}
+
+@media (max-width: 900px) {
+  .cs-hero__grid,
+  .cs-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs-body {
+    gap: var(--space-5);
+  }
+
+  .cs-facts {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-hero__panel,
+  .cs-hero__panel {
+    padding: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-card--glass,
+  .case-card--glass:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Case studies page with only two studies: two columns, never three. */
+@media (min-width: 1040px) {
+  .case-grid--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

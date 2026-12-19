@@ -1,0 +1,206 @@
+/* Page frame: container, sections, header, footer. */
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: var(--space-7);
+}
+
+.section--raised {
+  background: var(--surface-raised);
+}
+
+.section--dark {
+  background: var(--surface-dark);
+}
+
+.section__head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.section__head--split {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.section__title {
+  font-size: var(--size-h2);
+  line-height: 1.05;
+}
+
+.eyebrow {
+  color: var(--ink-strong);
+  font-size: 14px;
+}
+
+/* Header */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--glass-header-bg);
+  backdrop-filter: var(--glass-blur-soft);
+  -webkit-backdrop-filter: var(--glass-blur-soft);
+  border-bottom: 1px solid var(--glass-light-border);
+  box-shadow: 0 1px 0 var(--rule);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: 14px;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.site-nav__link {
+  text-decoration: none;
+  color: var(--ink-strong);
+  padding: 13px 14px;
+}
+
+.site-nav__link:hover {
+  color: var(--ink);
+  background: rgba(33, 50, 77, 0.06);
+}
+
+.site-nav .btn {
+  margin-left: var(--space-2);
+}
+
+/* Tap-to-call number. Stays visible on phones, where calling is one tap. */
+.site-header__phone {
+  font-weight: 500;
+  font-size: var(--size-button);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 12px 14px;
+}
+
+.site-header__phone:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* Mid widths: tighter link spacing so the phone number fits on one row */
+@media (max-width: 1099px) {
+  .site-nav__link {
+    padding-inline: 10px;
+  }
+}
+
+/* On phones the header keeps only the logo, the phone number and the call to action */
+@media (max-width: 760px) {
+  .site-nav__link {
+    display: none;
+  }
+
+  .site-header__inner {
+    flex-wrap: nowrap;
+  }
+
+  .site-header .wordmark__logo {
+    height: var(--logo-h-small);
+  }
+
+  .site-nav .btn {
+    margin-left: 0;
+    padding: 11px 14px;
+  }
+
+  /* Two rows: logo and number on top, the full-width button below.
+     display: contents lets the nav's links join the header's rows. */
+  .site-header__inner {
+    flex-wrap: wrap;
+    row-gap: var(--space-2);
+  }
+
+  .site-nav {
+    display: contents;
+  }
+
+  .site-header__phone {
+    margin-left: auto;
+    font-size: var(--size-label);
+    padding: 14px 0;
+  }
+
+  .site-nav .btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
+
+/* Footer */
+
+.site-footer {
+  background: var(--surface-darker);
+  color: var(--gray-200);
+  font-size: 15px;
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 32px;
+  padding-block: 56px;
+}
+
+.site-footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.site-footer__col--contact {
+  gap: 12px;
+}
+
+.site-footer__link {
+  color: var(--navy-50);
+  text-decoration: none;
+  padding: 8px 0;
+}
+
+.site-footer__link:hover {
+  color: var(--white);
+}
+
+.site-footer__address {
+  font-style: normal;
+}
+
+.site-footer__phone {
+  font-family: var(--font-mono);
+  font-size: 20px; /* brand rule: the phone number runs large */
+  color: var(--white);
+  text-decoration: none;
+}
+
+.site-footer__phone:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
