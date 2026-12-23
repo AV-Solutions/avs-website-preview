@@ -1,110 +1,50 @@
-/* Design tokens. Brand values come from the AVS Brand design system. */
+/* AVS brand tokens: the raw brand values. Identical in every AVS project;
+   changed only at the company level. Semantic names live in variables.css. */
 
 :root {
-  /* Brand scales */
-  --red-300: #EB7886;
-  --red-500: #DD1E36; /* Delta Rouge */
-  --red-600: #B1182B;
+	/* Color scales */
+	--delta-rouge-300: #EB7886;
+	--delta-rouge-500: #DD1E36;
+	--delta-rouge-600: #B1182B;
 
-  --navy-50: #E9EAED;
-  --navy-100: #D3D6DB;
-  --navy-200: #A6ADB8;
-  --navy-400: #4D5B71;
-  --navy-500: #21324D;
-  --navy-600: #1A283E;
-  --navy-700: #141E2E;
-  --navy-800: #0D141F;
+	--navy-50: #E9EAED;
+	--navy-100: #D3D6DB;
+	--navy-200: #A6ADB8;
+	--navy-400: #4D5B71;
+	--navy-450: #26344A; /* photo placeholder fill; not part of the brand scale */
+	--navy-500: #21324D;
+	--navy-600: #1A283E;
+	--navy-700: #141E2E;
+	--navy-800: #0D141F;
 
-  --gray-50: #F3F3F3;
-  --gray-100: #E7E7E8;
-  --gray-200: #CFCFD1;
-  --gray-300: #B7B8B9;
-  --gray-500: #87888B;
-  --gray-600: #6C6D6F;
+	--gray-50: #F3F3F3;
+	--gray-100: #E7E7E8;
+	--gray-200: #CFCFD1;
+	--gray-300: #B7B8B9;
+	--gray-500: #87888B;
+	--gray-600: #6C6D6F;
 
-  --charcoal-500: #606161;
-  --charcoal-700: #3A3A3A;
+	--charcoal-500: #606161;
+	--charcoal-700: #3A3A3A;
 
-  --white: #FFFFFF;
+	--white: #FFFFFF;
 
-  /* Roles */
-  --surface: var(--white);
-  --surface-raised: var(--gray-50);
-  --surface-dark: var(--navy-500);
-  --surface-darker: var(--navy-700);
-  --ink: var(--navy-500);
-  --ink-body: var(--charcoal-500);
-  --ink-strong: var(--charcoal-700);
-  --ink-on-dark-body: var(--gray-50);
-  --signal: var(--red-500);
-  --signal-hover: var(--red-600);
-  --signal-on-dark: var(--red-300); /* red-500 fails contrast on navy */
-  --rule: var(--gray-100);
-  --rule-strong: var(--gray-200);
-  --photo-placeholder: #26344A;
+	/* Type. Barlow and Barlow Condensed stand in for the brand's Acumin and Agenda. */
+	--font-display: "Fraunces", Georgia, serif;
+	--font-label: "Barlow Condensed", "Arial Narrow", sans-serif;
+	--font-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+	--font-mono: "Fira Code", ui-monospace, Menlo, monospace;
 
-  /* Type. Barlow and Barlow Condensed stand in for the brand's Acumin and Agenda. */
-  --font-display: "Fraunces", Georgia, serif;
-  --font-label: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --font-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "Fira Code", ui-monospace, Menlo, monospace;
+	/* Space */
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 1rem;
+	--space-4: 1.5rem;
+	--space-5: 2.5rem;
+	--space-6: 4rem;
+	--space-7: 6rem;
 
-  --display-variation: "SOFT" 100, "WONK" 0;
-
-  --size-h1: clamp(42px, 6vw, 68px);
-  --size-h2: clamp(32px, 4vw, 44px);
-  --size-cta: clamp(36px, 5vw, 56px);
-  --size-intro: clamp(26px, 3.2vw, 36px);
-  --size-lead: 19px;
-  --size-body: 16px;
-  --size-small: 13px;
-  --size-label: 15px;
-  --size-button: 17px;
-  --size-stat-word: 30px; /* case study stats that are words, not numbers */
-  --logo-h: 40px;        /* header logo height */
-  --logo-h-small: 30px;  /* header logo height on narrow screens */
-
-  --tracking-label: 0.08em;
-
-  /* Space */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 16px;
-  --space-4: 24px;
-  --space-5: 40px;
-  --space-6: 64px;
-  --space-7: 96px;
-
-  --container: 1200px;
-  --gutter: 24px;
-
-  /* Shape */
-  --radius-sm: 2px;
-  --radius-md: 4px;
-
-  /* Glass. Lower alpha is clearer; lower blur shows the triangles behind more sharply. */
-  --glass-alpha: 0.52;
-  --glass-blur-px: 8px;
-  --glass-blur: blur(var(--glass-blur-px)) saturate(160%);
-  --glass-blur-soft: blur(calc(var(--glass-blur-px) + 2px)) saturate(160%);
-  --glass-light-bg: rgba(255, 255, 255, var(--glass-alpha));
-  --glass-light-border: rgba(255, 255, 255, 0.9);
-  --glass-dark-bg: rgba(26, 40, 62, calc(var(--glass-alpha) + 0.1));
-  --glass-dark-border: rgba(255, 255, 255, 0.22);
-  --glass-tint-bg: rgba(255, 255, 255, 0.08);
-  --glass-tint-border: rgba(255, 255, 255, 0.32);
-  --glass-header-bg: rgba(255, 255, 255, 0.55);
-  --glass-cta-bg: rgba(255, 255, 255, 0.07);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.75);
-
-  --shadow-glass: 0 24px 60px rgba(13, 20, 31, 0.08);
-  --shadow-glass-dark: 0 20px 50px rgba(13, 20, 31, 0.18);
-
-  /* Page grid */
-  --grid-line: var(--gray-50);
-  --grid-size: 24px;
-
-  /* Motion */
-  --lift: translateY(-2px);
-  --ease: 160ms ease;
+	/* Shape */
+	--radius-sm: 2px;
+	--radius-md: 4px;
 }

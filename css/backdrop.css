@@ -1,0 +1,95 @@
+/* Homepage look: one pale blush wash and a faint grid behind the whole page.
+   Meant to read as calm and technical, so nothing here competes with content. */
+
+.home {
+	/* Visual */
+	background-image:
+		linear-gradient(color-mix(in srgb, var(--navy-500) 4%, transparent) 1px, transparent 1px),
+		linear-gradient(90deg, color-mix(in srgb, var(--navy-500) 4%, transparent) 1px, transparent 1px),
+		linear-gradient(90deg,
+			color-mix(in srgb, var(--delta-rouge-300) 10%, var(--white)),
+			color-mix(in srgb, var(--delta-rouge-300) 40%, var(--white)));
+	background-size: var(--grid-size) var(--grid-size) , var(--grid-size) var(--grid-size) , 100% 100%;
+}
+
+/* Triangles belong to the page, not to their section: without clipping or a
+   stacking context they cross section edges and stay behind all content. */
+.home .section:not(.cta) {
+	/* Position */
+	isolation: auto;
+
+	/* Box */
+	overflow: visible;
+}
+
+/* Trims spill at the window edges only. "clip" adds no stacking context, so the
+   triangles still sit behind everything. */
+.home main {
+	/* Box */
+	overflow-x: clip;
+}
+
+/* Light sections let the page wash through */
+.home .section--raised,
+.home .intro__tray {
+	/* Visual */
+	background: transparent;
+}
+
+/* Without this the blush shows through the dark glass and turns navy mauve */
+.home .path-card--dark {
+	/* Visual */
+	background: color-mix(in srgb, var(--navy-500) 90%, transparent);
+}
+
+/* Hero triangles: sparse and faint */
+.hero .t1 {
+	/* Position */
+	left: 22%;
+	top: -4.375rem;
+	transform: rotate(168deg);
+
+	/* Box */
+	width: 12.5rem;
+}
+
+.hero .t2 {
+	/* Position */
+	right: -4.375rem;
+	bottom: 2.5rem;
+	transform: rotate(-24deg);
+
+	/* Box */
+	width: 18.75rem;
+}
+
+.hero .t3 {
+	/* Position */
+	left: 44%;
+	bottom: 1rem;
+	transform: rotate(150deg);
+
+	/* Box */
+	width: 9.375rem;
+}
+
+.tri--faint-navy {
+	/* Visual */
+	background: color-mix(in srgb, var(--navy-500) 8%, transparent);
+}
+
+.tri--faint-red {
+	/* Visual */
+	background: color-mix(in srgb, var(--delta-rouge-600) 10%, transparent);
+}
+
+.tri--faint-gray {
+	/* Visual */
+	background: color-mix(in srgb, var(--gray-600) 9%, transparent);
+}
+
+/* The solid triangles on the two paths band get the same quiet treatment */
+.home .paths > .tri-field {
+	/* Visual */
+	opacity: 0.12;
+}

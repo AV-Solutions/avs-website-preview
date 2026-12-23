@@ -1,0 +1,106 @@
+/* Photos. Every image is a stock placeholder until real AVS project photos replace it. */
+
+.photo-fill {
+	/* Position */
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+
+	/* Box */
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Marks placeholder images so nobody mistakes them for a client's room. */
+.photo-credit {
+	/* Position */
+	position: absolute;
+	top: 0.75rem;
+	right: 0.75rem;
+
+	/* Box */
+	padding: 0.1875rem 0.5rem;
+
+	/* Type */
+	font-size: 0.625rem;
+	letter-spacing: 0.04em;
+
+	/* Visual */
+	color: var(--white);
+	background: rgba(13, 20, 31, 0.55);
+	border-radius: var(--radius-sm);
+}
+
+/* Hero: a scrim keeps the status line and case chip readable */
+.hero__photo::after {
+	/* Position */
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+
+	/* Visual */
+	content: "";
+	background: linear-gradient(180deg,
+	                            rgba(13, 20, 31, 0.55) 0%,
+	                            rgba(13, 20, 31, 0) 35%,
+	                            rgba(13, 20, 31, 0) 55%,
+	                            rgba(13, 20, 31, 0.7) 100%);
+}
+
+/* Path cards: photo bleeds to the card's edges above the text */
+.path-card__photo {
+	/* Position */
+	position: relative;
+	isolation: isolate;
+
+	/* Box */
+	overflow: hidden;
+	height: 12.5rem;
+	margin: calc(var(--space-5) * -1) calc(var(--space-5) * -1) var(--space-2);
+
+	/* Visual */
+	border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+/* Case cards: photo sits under the card's triangles. Anchored high so the crop
+   falls on the floor, not the ceiling. */
+.case-card__photo .photo-fill {
+	/* Box */
+	object-position: 50% 20%;
+}
+
+.case-card__photo .photo-credit {
+	/* Position */
+	inset: auto auto 0.75rem 0.75rem;
+}
+
+.case-card__photo .tag--glass {
+	/* Box */
+	align-self: flex-start;
+}
+
+/* Closing call to action with a photo (homepage): ops-center photo under a navy wash */
+.cta__bg {
+	/* Position */
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+
+	/* Box */
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 30%;
+}
+
+.cta--photo::after {
+	/* Position */
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+
+	/* Visual */
+	content: "";
+	background: rgba(33, 50, 77, 0.8);
+}

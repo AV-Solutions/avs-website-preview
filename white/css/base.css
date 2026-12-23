@@ -1,0 +1,123 @@
+/* Reset, page background and the three type styles. */
+
+*,
+*::before,
+*::after {
+	/* Box */
+	box-sizing: border-box;
+}
+
+html {
+	/* Type */
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	/* Box */
+	margin: 0;
+	overflow-x: hidden;
+
+	/* Type */
+	font-family: var(--font-body);
+	font-size: var(--size-body);
+	line-height: 1.55;
+
+	/* Visual */
+	background-color: var(--surface);
+	background-image:
+		linear-gradient(var(--grid-line) 1px, transparent 1px),
+		linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+	background-size: var(--grid-size) var(--grid-size);
+	color: var(--ink);
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+blockquote,
+ol,
+ul {
+	/* Box */
+	margin: 0;
+}
+
+ol,
+ul {
+	/* Box */
+	padding: 0;
+	list-style: none;
+}
+
+a {
+	/* Visual */
+	color: var(--ink);
+}
+
+a:hover {
+	/* Visual */
+	color: var(--navy-600);
+}
+
+img {
+	/* Box */
+	max-width: 100%;
+	display: block;
+}
+
+/* Headlines and quotes */
+.display {
+	/* Type */
+	font-family: var(--font-display);
+	font-variation-settings: var(--display-variation);
+	font-optical-sizing: auto;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+
+	/* Visual */
+	color: var(--ink);
+}
+
+/* Labels, nav, eyebrows */
+.label {
+	/* Type */
+	font-family: var(--font-label);
+	font-weight: 500;
+	font-size: var(--size-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+}
+
+/* Numbers and specs */
+.mono {
+	/* Type */
+	font-family: var(--font-mono);
+}
+
+.skip-link {
+	/* Position */
+	position: absolute;
+	left: var(--space-3);
+	top: -6.25rem;
+	z-index: 100;
+
+	/* Box */
+	padding: 0.75rem 1rem;
+
+	/* Visual */
+	background: var(--navy-500);
+	color: var(--white);
+	border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+	/* Position */
+	top: var(--space-3);
+}
+
+:focus-visible {
+	/* Visual */
+	outline: 2px solid var(--signal);
+	outline-offset: 2px;
+}
